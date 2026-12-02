@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Para ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#16161a; --grid:rgba(255,255,255,.035); --ink:#f6efe2; --soft:rgba(255,255,255,.6); --gold:#e8a33d; --blue:#5a96ff; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); }
+  body {
+    min-height:100vh; background-color:var(--bg);
+    background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:28px 28px; color:var(--ink);
+    /* a handwriting close to Simon's capitals */
+    font-family:'Reenie Beanie', 'Caveat', cursive; text-transform:uppercase; letter-spacing:.05em;
+    padding:calc(32px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom));
+  }
+  main { max-width:620px; margin:0 auto; }
+  h1 { font-weight:400; font-size:clamp(40px, 9vw, 58px); line-height:1; margin:0 0 6px; }
+  .sub { font-size:clamp(21px, 4.6vw, 26px); color:var(--soft); margin:0 0 30px; line-height:1.1; }
+  ol { list-style:none; padding:0; margin:0; display:grid; gap:22px; }
+  li { display:grid; grid-template-columns:44px 1fr; gap:12px; align-items:start; font-size:clamp(24px, 5.2vw, 30px); line-height:1.12;
+    opacity:0; transform:translateY(10px); transition:opacity .9s ease, transform .9s ease; }
+  li.on { opacity:1; transform:none; }
+  .num { width:40px; height:40px; border:2px solid var(--gold); border-radius:50%; display:grid; place-items:center; color:var(--gold); font-size:30px; line-height:1; }
+  li:nth-child(even) .num { border-color:var(--blue); color:var(--blue); }
+  .o { color:var(--gold); } .b { color:var(--blue); }
+  .qed { margin-top:38px; padding-top:18px; border-top:2px dashed rgba(255,255,255,.18); font-size:clamp(25px, 5.4vw, 31px); line-height:1.15;
+    opacity:0; transition:opacity 1.2s ease; }
+  .qed.on { opacity:1; }
+  .qed .box { display:inline-block; width:.62em; height:.62em; background:var(--ink); vertical-align:-.04em; margin-left:.2em; }
+  .sign { margin-top:20px; font-size:28px; color:var(--soft); text-align:right; }
+  @media (prefers-reduced-motion: reduce) { li, .qed { opacity:1; transform:none; transition:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Instrucciones</h1>
+  <p class="sub">(léelas, no hagas como con los términos y condiciones)</p>
+  <ol>
+    <li><span class="num">1</span><span>En la caja hay <span class="o">seis códigos QR</span>. Van en orden, del 1 al 6. Nada de ir en desorden, que te conozco : P</span></li>
+    <li><span class="num">2</span><span>Cada QR abre una página con <span class="b">una pregunta</span>. La respuesta es la contraseña. Mayúsculas, minúsculas, acentos… me dan igual, sé que tu ortografía no es la mejor, je je.</span></li>
+    <li><span class="num">3</span><span>Tienes <span class="o">tres intentos</span> por pregunta. Si fallas los tres te echo la mano, pero por cada vez que pase me debes unos pucheros.</span></li>
+    <li><span class="num">4</span><span>Adentro, <span class="b">desliza el dedo</span> (o el mouse) por la pantalla y lo que escribí irá apareciendo. Línea por línea.</span></li>
+    <li><span class="num">5</span><span>Si algo brilla, <span class="o">tócalo</span>. Si algo se esconde, <span class="b">búscalo</span> 👀</span></li>
+    <li><span class="num">6</span><span>Sí, hay matemáticas. Es un riesgo que aceptaste al quedarte conmigo. Me disculpas la ausencia de biología, pero espera que se vienen cositas.</span></li>
+  </ol>
+  <div class="qed">
+    <span class="o">Teorema:</span> vas a sonreír.<br>
+    <span class="b">Demostración:</span> escanea el QR número 1.<span class="box" aria-label="q.e.d."></span>
+  </div>
+  <div class="sign">— Tu bonito</div>
+</main>
+<script>
+  // the rules appear one after another, like being written
+  const items = [...document.querySelectorAll('li'), document.querySelector('.qed')];
+  items.forEach((el, i) => setTimeout(() => el.classList.add('on'), 500 + i * 900));
+</script>
+</body>
+</html>

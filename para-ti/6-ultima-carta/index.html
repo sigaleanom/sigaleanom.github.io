@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Para ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#16161a; --grid:rgba(255,255,255,.035); --ink:#f6efe2; --soft:rgba(255,255,255,.6); --gold:#e8a33d; --blue:#5a96ff; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; min-height:100%; background:var(--bg); }
+  body {
+    min-height:100vh; min-height:100dvh; display:flex; align-items:center; justify-content:center;
+    padding:24px 16px calc(24px + env(safe-area-inset-bottom));
+    background-color:var(--bg);
+    background-image:linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:28px 28px; font-family:'Caveat', cursive; color:var(--ink);
+  }
+  form { width:min(100%, 460px); text-align:center; }
+  .n { font-size:22px; color:var(--gold); letter-spacing:.06em; }
+  .q { font-size:clamp(27px, 6vw, 34px); line-height:1.18; margin:8px 0 26px; }
+  .q::after { content:' …'; color:var(--soft); }
+  input {
+    width:100%; font:inherit; font-size:28px; text-align:center; color:var(--ink); background:transparent;
+    border:0; border-bottom:2px dashed rgba(255,255,255,.35); padding:6px 4px; outline:none; border-radius:0;
+  }
+  input:focus { border-bottom-color:var(--gold); }
+  button {
+    margin-top:22px; font:inherit; font-size:26px; color:#1b1b1f; background:var(--gold); border:0; border-radius:999px;
+    padding:6px 34px; cursor:pointer;
+  }
+  button:disabled { opacity:.6; cursor:wait; }
+  .tries { margin-top:16px; display:flex; gap:8px; justify-content:center; }
+  .tries i { width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.18); }
+  .tries i.used { background:var(--blue); }
+  .msg { min-height:2.6em; margin-top:12px; font-size:23px; color:var(--soft); line-height:1.15; }
+  .msg b { color:var(--gold); font-weight:600; }
+  .shake { animation:shake .4s; }
+  @keyframes shake { 20%,60% { transform:translateX(-7px); } 40%,80% { transform:translateX(7px); } }
+</style>
+</head>
+<body>
+<form id="f" autocomplete="off">
+  <div class="n" id="n"></div>
+  <div class="q" id="q"></div>
+  <input id="a" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="tu respuesta" aria-label="Respuesta">
+  <button id="b" type="submit">abrir ✨</button>
+  <div class="tries" id="t"><i></i><i></i><i></i></div>
+  <div class="msg" id="m" role="status"></div>
+</form>
+<script>
+(() => {
+  const L = {"n":"6 · La última carta","question":"Lo siento pero la tuve que repetir, yo soy un tlacoyo porque Camila es una","iter":250000,"mode":"reveal","salt":"VPA1U/AtsV2Z94UkHBz9BQ==","iv":"NXshXNipnOA08pzv","data":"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","hint":"YXNlY25pcnA="}; // {n, question, salt, iv, data, iter, mode, hint}
+  const $ = id => document.getElementById(id);
+  $('n').textContent = L.n; $('q').textContent = L.question;
+  let fails = 0;
+
+  // capitals, accents, extra spaces and a leading article are ignored
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[^a-z0-9ñ ]/g, ' ').replace(/\s+/g, ' ').trim()
+    .replace(/^(la|el|los|las|una|un|a) /, '');
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+  async function open(rawKey) {
+    const key = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(L.iv)}, key, b64(L.data));
+    const html = new TextDecoder().decode(plain);
+    document.open(); document.write(html); document.close();
+  }
+  async function derive(answer) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(answer)), 'PBKDF2', false, ['deriveBits']);
+    return new Uint8Array(await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: b64(L.salt), iterations: L.iter}, base, 256));
+  }
+
+  const reveal = () => {
+    if (L.mode === 'reveal' && L.hint) {
+      const ans = atob(L.hint).split('').reverse().join('');
+      $('m').innerHTML = 'Era <b>' + ans + '</b> 🙈 escríbela y abre';
+    } else {
+      const ans = L.letters, k = Math.min(ans.length, fails - 2);
+      $('m').innerHTML = 'Pista: empieza con <b>' + ans.slice(0, k) + '…</b>';
+    }
+  };
+
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = $('a').value; if (!norm(v)) return;
+    $('b').disabled = true; $('m').textContent = '';
+    try {
+      const raw = await derive(v);
+      await open(raw); // nothing is remembered: she answers every time
+    } catch (err) {
+      fails++;
+      [...$('t').children].forEach((d, i) => d.classList.toggle('used', i < Math.min(fails, 3)));
+      const f = $('f'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+      if (fails >= 3) reveal();
+      else $('m').textContent = fails === 1 ? 'Mmm… esa no es. Piénsale tantito 🤔' : 'Casi… te queda un intento';
+      $('b').disabled = false; $('a').select();
+    }
+  });
+})();
+</script>
+</body>
+</html>
